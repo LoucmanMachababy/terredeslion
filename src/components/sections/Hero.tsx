@@ -30,14 +30,14 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-10 min-h-[100svh] flex flex-col">
-        <div className="flex-1 flex items-center pt-28 md:pt-32">
+      <div className="relative mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10 min-h-[100svh] flex flex-col">
+        <div className="flex-1 flex items-center pt-24 sm:pt-28 lg:pt-32">
           <div className="max-w-3xl">
             <p className="eyebrow text-ocre">
               Association humanitaire — Depuis 2020
             </p>
 
-            <h1 className="font-display mt-6 text-[clamp(3.2rem,8vw,6.5rem)] leading-[0.95] font-light">
+            <h1 className="font-display mt-5 sm:mt-6 text-[clamp(2.8rem,9vw,6.5rem)] leading-[0.95] font-light">
               Une terre.
               <br />
               Des{" "}
@@ -57,16 +57,16 @@ export function Hero() {
               .
             </h1>
 
-            <p className="mt-8 max-w-xl text-base md:text-lg leading-relaxed text-linen/85">
+            <p className="mt-6 sm:mt-8 max-w-xl text-[15px] sm:text-base md:text-lg leading-relaxed text-linen/85">
               De Vénissieux au Sénégal, nous transformons la solidarité en traces
               durables&nbsp;: un repas, un puits, une école, une vie.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Button href="/faire-un-don" variant="primary" arrow>
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
+              <Button href="/faire-un-don" variant="primary" arrow className="w-full sm:w-auto justify-center sm:justify-start">
                 Faire un don
               </Button>
-              <Button href="/nos-actions" variant="outline" arrow>
+              <Button href="/nos-actions" variant="outline" arrow className="w-full sm:w-auto justify-center sm:justify-start">
                 Découvrir nos actions
               </Button>
             </div>
@@ -74,9 +74,9 @@ export function Hero() {
         </div>
 
         {/* Bandeau impact */}
-        <div className="pb-10 md:pb-14">
-          <div className="border-t border-linen/15 pt-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-x-10">
+        <div className="pb-8 sm:pb-10 md:pb-14">
+          <div className="border-t border-linen/15 pt-5 sm:pt-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-5 md:gap-x-10 md:gap-y-0">
               {STATS.map((stat, i) => (
                 <div
                   key={stat.label}
@@ -84,10 +84,10 @@ export function Hero() {
                     i > 0 ? "md:border-l md:border-linen/15" : ""
                   }`}
                 >
-                  <span className="font-display text-2xl md:text-[28px] text-linen tracking-tight">
+                  <span className="font-display text-xl sm:text-2xl md:text-[28px] text-linen tracking-tight whitespace-nowrap">
                     {stat.value}
                   </span>
-                  <span className="text-[11.5px] md:text-xs uppercase tracking-[0.16em] text-linen/65">
+                  <span className="text-[10.5px] sm:text-[11.5px] md:text-xs uppercase tracking-[0.14em] sm:tracking-[0.16em] text-linen/65">
                     {stat.label}
                   </span>
                 </div>
@@ -96,8 +96,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Indicateur scroll */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-linen/55">
+        {/* Indicateur scroll — caché mobile/tablette pour ne pas chevaucher le bandeau */}
+        <div className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-linen/55">
           <span className="text-[10px] uppercase tracking-[0.24em]">Faites défiler</span>
           <ArrowDown className="w-4 h-4 animate-bounce" />
         </div>

@@ -23,10 +23,21 @@ export function HelloAssoEmbed({
   title = "Formulaire de don HelloAsso",
 }: Props) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  // Sur mobile l'iframe HelloAsso est plus haute (formulaire en colonne unique).
+  // On démarre avec une valeur adaptée pour éviter le saut visuel au load.
   const [height, setHeight] = useState(initialHeight);
 
   // L'URL widget standard
   const widgetUrl = url.endsWith("/widget") ? url : `${url}/widget`;
+
+  // Ajuster la hauteur initiale selon la viewport mobile/desktop
+  useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 640px)").matches;
+    if (isMobile && height === initialHeight) {
+      setHeight(Math.max(initialHeight, 1200));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     function onMessage(e: MessageEvent) {

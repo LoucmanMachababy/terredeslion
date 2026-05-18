@@ -38,46 +38,6 @@ export type EventItem = {
 export const EVENTS: EventItem[] = [
   // ─── À VENIR ─────────────────────────────────────────────
   {
-    slug: "gala-annuel-2026",
-    title: "Gala annuel — 5 ans de La Terre des Lions",
-    category: "Gala & soirée",
-    status: "upcoming",
-    date: "Samedi 14 mars 2026 · 19h",
-    isoDate: "2026-03-14T19:00:00+01:00",
-    endIsoDate: "2026-03-14T23:30:00+01:00",
-    location: "Lyon — Salle des Voûtes",
-    summary:
-      "Cinq ans de l'association — soirée de gala, dîner sénégalais, ventes aux enchères solidaires.",
-    description: [
-      "Cinq ans après la première maraude, l'association fête ses cinq années de terrain. Une soirée de gala ouverte à tous : donateurs, bénévoles, partenaires, sympathisants, familles.",
-      "Au programme : dîner aux saveurs sénégalaises préparé avec nos partenaires d'ASAPO, projection du film manifeste, prise de parole des fondateurs, vente aux enchères solidaire d'œuvres offertes par des artistes locaux. Tous les fonds récoltés ce soir-là seront fléchés vers la phase 2 de l'école de Diawara.",
-      "Tenue habillée souhaitée. Capacité limitée — réservation obligatoire.",
-    ],
-    cover: "galaTeam",
-    gallery: ["galaTeam", "foundersTuxedo", "trioField"],
-    video: { key: "galaTable", poster: "galaTeam", caption: "Édition précédente du gala." },
-    cta: { label: "Réserver une place", href: "/contact" },
-  },
-  {
-    slug: "ramadan-solidaire-2026",
-    title: "Ramadan solidaire 2026",
-    category: "Maraude exceptionnelle",
-    status: "upcoming",
-    date: "Du 17 février au 18 mars 2026",
-    isoDate: "2026-02-17T18:00:00+01:00",
-    endIsoDate: "2026-03-18T22:00:00+01:00",
-    location: "Lyon, Vénissieux & Sénégal",
-    summary:
-      "Trente nuits de distributions renforcées en France et au Sénégal. Objectif : 1 000 colis.",
-    description: [
-      "Pendant tout le mois de Ramadan, l'association passe en régime renforcé. Six soirs par semaine à Lyon : repas chauds servis à l'iftar, colis renforcés livrés en début de mois. En parallèle, des distributions ciblées dans plusieurs villages au Sénégal.",
-      "Objectif 2026 : 1 000 colis distribués au total. Pour y arriver, on a besoin de bénévoles disponibles ne serait-ce qu'une soirée — et de soutiens financiers pour acheter denrées et transport.",
-    ],
-    cover: "trioField",
-    gallery: ["trioField", "villageGroup", "maraudePrep", "maraudeBags"],
-    cta: { label: "Soutenir le Ramadan 2026", href: "/faire-un-don" },
-  },
-  {
     slug: "voyage-humanitaire-octobre-2026",
     title: "Voyage humanitaire — Sénégal automne 2026",
     category: "Voyage humanitaire",
@@ -98,6 +58,53 @@ export const EVENTS: EventItem[] = [
   },
 
   // ─── PASSÉS ──────────────────────────────────────────────
+  {
+    slug: "ramadan-solidaire-2026",
+    title: "Ramadan solidaire 2026",
+    category: "Maraude exceptionnelle",
+    status: "past",
+    date: "Du 17 février au 18 mars 2026",
+    isoDate: "2026-02-17T18:00:00+01:00",
+    endIsoDate: "2026-03-18T22:00:00+01:00",
+    location: "Lyon, Vénissieux & Sénégal",
+    summary:
+      "Trente nuits de distributions renforcées en France et au Sénégal.",
+    description: [
+      "Pendant tout le mois de Ramadan, l'association est passée en régime renforcé. Six soirs par semaine à Lyon : repas chauds servis à l'iftar, colis renforcés livrés en début de mois. En parallèle, des distributions ciblées dans plusieurs villages au Sénégal.",
+      "Une logistique exceptionnelle, portée par une centaine de bénévoles sur les deux continents.",
+    ],
+    cover: "trioField",
+    gallery: ["trioField", "villageGroup", "maraudePrep", "maraudeBags"],
+    outcomes: [
+      { value: "TODO", label: "colis distribués" },
+      { value: "TODO", label: "bénévoles mobilisés" },
+      { value: "TODO", label: "villages servis au Sénégal" },
+    ],
+  },
+  {
+    slug: "gala-annuel-2026",
+    title: "Gala annuel — 5 ans de La Terre des Lions",
+    category: "Gala & soirée",
+    status: "past",
+    date: "Samedi 14 mars 2026 · 19h",
+    isoDate: "2026-03-14T19:00:00+01:00",
+    endIsoDate: "2026-03-14T23:30:00+01:00",
+    location: "Lyon — Salle des Voûtes",
+    summary:
+      "Cinq ans de l'association — soirée de gala, dîner sénégalais, ventes aux enchères solidaires.",
+    description: [
+      "Cinq ans après la première maraude, l'association a fêté ses cinq années de terrain. Une soirée de gala ouverte à tous : donateurs, bénévoles, partenaires, sympathisants, familles.",
+      "Au programme : dîner aux saveurs sénégalaises préparé avec nos partenaires d'ASAPO, projection du film manifeste, prise de parole des fondateurs, vente aux enchères solidaire d'œuvres offertes par des artistes locaux. Les fonds récoltés ce soir-là ont été fléchés vers la phase 2 de l'école de Diawara.",
+    ],
+    cover: "galaTeam",
+    gallery: ["galaTeam", "foundersTuxedo", "trioField"],
+    video: { key: "galaTable", poster: "galaTeam", caption: "Soirée du gala 2026." },
+    outcomes: [
+      { value: "TODO", label: "invités présents" },
+      { value: "TODO", label: "récoltés sur la soirée" },
+      { value: "TODO", label: "fléchés vers Diawara" },
+    ],
+  },
   {
     slug: "vente-specialites-senegalaises-2024",
     title: "Vente solidaire — Spécialités sénégalaises",

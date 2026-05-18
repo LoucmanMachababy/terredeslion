@@ -37,7 +37,7 @@ const TIMELINE = [
   { year: "2022", label: "Premier puits", detail: "Région de Tambacounda." },
   { year: "2023", label: "École de Diawara", detail: "Rénovation et fournitures." },
   { year: "2024", label: "Échographe Kounghany", detail: "Don à l'hôpital local." },
-  { year: "2026", label: "Ramadan 1000 colis", detail: "Objectif : 1000 familles soutenues." },
+  { year: "2026", label: "Ramadan 1000 colis", detail: "TODO familles soutenues sur 30 jours, France & Sénégal." },
 ];
 
 export function Impact() {
@@ -92,11 +92,16 @@ export function Impact() {
           ))}
         </div>
 
-        {/* Timeline horizontale */}
-        <div className="mt-24">
-          <p className="eyebrow text-copper mb-8">Cinq années, six étapes</p>
-          <div className="relative overflow-x-auto no-scrollbar -mx-6 lg:-mx-10 px-6 lg:px-10 pb-2">
-            <div className="relative min-w-[900px] grid grid-cols-6 gap-4">
+        {/* Timeline horizontale (desktop) / verticale (mobile) */}
+        <div className="mt-20 sm:mt-24">
+          <div className="flex items-center justify-between mb-6 sm:mb-8">
+            <p className="eyebrow text-copper">Cinq années, six étapes</p>
+            <p className="lg:hidden text-[10.5px] uppercase tracking-[0.18em] text-linen/45 italic">
+              ← Faites glisser
+            </p>
+          </div>
+          <div className="relative overflow-x-auto no-scrollbar -mx-5 sm:-mx-6 lg:-mx-10 px-5 sm:px-6 lg:px-10 pb-2">
+            <div className="relative min-w-[760px] lg:min-w-0 grid grid-cols-6 gap-4">
               {/* Ligne horizontale */}
               <div
                 aria-hidden
@@ -109,7 +114,7 @@ export function Impact() {
                     aria-hidden
                     className="absolute top-[28px] left-0 w-3 h-3 rounded-full bg-ocre ring-4 ring-ink-night"
                   />
-                  <p className="font-display text-2xl text-linen">{step.year}</p>
+                  <p className="font-display text-xl sm:text-2xl text-linen">{step.year}</p>
                   <p className="mt-1 text-[13px] text-linen/85 font-medium">
                     {step.label}
                   </p>
@@ -174,7 +179,7 @@ function CountUp({ value }: { value: string }) {
   return (
     <span
       ref={ref}
-      className="font-display text-[clamp(2.5rem,5.5vw,4rem)] leading-none tracking-tight text-linen"
+      className="font-display text-[clamp(2rem,7vw,4rem)] leading-none tracking-tight text-linen whitespace-nowrap"
     >
       {display}
     </span>

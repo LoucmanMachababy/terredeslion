@@ -53,29 +53,29 @@ export function Founders() {
           </h2>
         </header>
 
-        {/* Co-fondateurs avec citations */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+        {/* Co-fondateurs avec citations — sm: passe en split photo+texte, en-dessous tout en colonne */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-10 lg:gap-12">
           {FOUNDERS.map((f) => (
             <article
               key={f.name}
-              className="grid grid-cols-5 gap-6 items-stretch"
+              className="flex flex-col sm:grid sm:grid-cols-5 gap-5 sm:gap-6 sm:items-stretch"
             >
-              <figure className="col-span-2 relative aspect-[3/4] overflow-hidden bg-ink/5">
+              <figure className="sm:col-span-2 relative aspect-[3/4] overflow-hidden bg-ink/5 max-w-[280px] sm:max-w-none">
                 <Image
                   src={f.photo}
                   alt={`Portrait de ${f.name}`}
                   fill
-                  sizes="(max-width: 1024px) 40vw, 25vw"
+                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 40vw, 25vw"
                   className="object-cover"
                 />
               </figure>
-              <div className="col-span-3 flex flex-col justify-center">
-                <p className="font-display text-[22px] md:text-[24px] leading-[1.35] text-ink-soft">
+              <div className="sm:col-span-3 flex flex-col justify-center">
+                <p className="font-display text-[20px] sm:text-[22px] md:text-[24px] leading-[1.35] text-ink-soft">
                   <span className="text-ocre">«</span> {f.quote}{" "}
                   <span className="text-ocre">»</span>
                 </p>
-                <div className="mt-6 pt-6 border-t border-ink/10">
-                  <p className="font-display text-2xl text-ink">{f.name}</p>
+                <div className="mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-ink/10">
+                  <p className="font-display text-xl sm:text-2xl text-ink">{f.name}</p>
                   <p className="text-[12px] uppercase tracking-[0.18em] text-ocre mt-1">
                     {f.role}
                   </p>
@@ -86,31 +86,31 @@ export function Founders() {
         </div>
 
         {/* Bureau */}
-        <div className="mt-20 md:mt-24 pt-12 border-t border-ink/10">
-          <p className="eyebrow mb-10">Bureau</p>
+        <div className="mt-16 sm:mt-20 md:mt-24 pt-10 sm:pt-12 border-t border-ink/10">
+          <p className="eyebrow mb-8 sm:mb-10">Bureau</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
             {BUREAU.map((m) => (
               <article
                 key={m.name}
-                className="grid grid-cols-5 gap-6 items-center"
+                className="flex flex-col sm:grid sm:grid-cols-5 gap-4 sm:gap-6 sm:items-center"
               >
-                <figure className="col-span-2 relative aspect-[3/4] overflow-hidden bg-ink/5">
+                <figure className="sm:col-span-2 relative aspect-[3/4] overflow-hidden bg-ink/5 max-w-[240px] sm:max-w-none">
                   <Image
                     src={m.photo}
                     alt={`Portrait de ${m.name}`}
                     fill
-                    sizes="(max-width: 1024px) 40vw, 22vw"
-                    className="object-cover"
+                    sizes="(max-width: 640px) 240px, (max-width: 1024px) 40vw, 22vw"
+                    className="object-cover object-top"
                   />
                 </figure>
-                <div className="col-span-3">
-                  <p className="font-display text-[22px] md:text-[26px] leading-tight text-ink">
+                <div className="sm:col-span-3">
+                  <p className="font-display text-[20px] sm:text-[22px] md:text-[26px] leading-tight text-ink">
                     {m.name}
                   </p>
                   <p className="text-[12px] uppercase tracking-[0.18em] text-ocre mt-1.5">
                     {m.role}
                   </p>
-                  <p className="mt-4 text-[14.5px] leading-[1.65] text-ink-soft max-w-sm">
+                  <p className="mt-3 sm:mt-4 text-[14px] sm:text-[14.5px] leading-[1.65] text-ink-soft max-w-sm">
                     {m.sub}
                   </p>
                 </div>

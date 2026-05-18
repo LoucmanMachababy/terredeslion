@@ -51,7 +51,7 @@ export function Manifeste() {
 
           {/* Diptyque vertical */}
           <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-4 lg:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 lg:gap-6">
               <figure className="relative aspect-[4/5] lg:aspect-[5/6] overflow-hidden bg-ink/5">
                 <Image
                   src={photos.founderMoussa}
@@ -60,7 +60,9 @@ export function Manifeste() {
                   sizes="(max-width: 1024px) 50vw, 35vw"
                   className="object-cover object-top"
                 />
-                <figcaption className="absolute bottom-3 left-4 text-[11px] uppercase tracking-[0.18em] text-linen/90">
+                {/* Dégradé bas pour lisibilité de la légende */}
+                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink-night/85 via-ink-night/30 to-transparent" />
+                <figcaption className="absolute bottom-3 left-3 sm:left-4 right-3 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-linen">
                   Moussa Ba — Co-fondateur
                 </figcaption>
               </figure>
@@ -72,7 +74,8 @@ export function Manifeste() {
                   sizes="(max-width: 1024px) 50vw, 35vw"
                   className="object-cover"
                 />
-                <figcaption className="absolute bottom-3 left-4 text-[11px] uppercase tracking-[0.18em] text-linen/90">
+                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink-night/85 via-ink-night/30 to-transparent" />
+                <figcaption className="absolute bottom-3 left-3 sm:left-4 right-3 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-linen">
                   Vénissieux — Maraude solidaire
                 </figcaption>
               </figure>

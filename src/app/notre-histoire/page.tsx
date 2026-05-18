@@ -47,7 +47,7 @@ const CHAPTERS = [
   {
     year: "2026",
     title: "Le cap des 1000",
-    body: "Objectif : 1000 colis distribués pour le Ramadan 2026, en France et au Sénégal. Cinq ans après les premières barquettes, la promesse n'a pas changé — seule l'échelle a grandi.",
+    body: "Ramadan 2026 : TODO colis distribués en France et au Sénégal — TODO bénévoles mobilisés. Cinq ans après les premières barquettes, la promesse n'a pas changé : seule l'échelle a grandi.",
     photo: photos.standRecruit,
   },
 ];

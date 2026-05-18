@@ -15,7 +15,7 @@ export const HELLOASSO = {
 export const DON_DEFAULT = HELLOASSO.projets;
 
 export const SOCIALS = {
-  instagram: "https://instagram.com/laterredeslions",
+  instagram: "https://www.instagram.com/laterredeslions",
   tiktok: "https://www.tiktok.com/@laterredeslions",
 } as const;
 

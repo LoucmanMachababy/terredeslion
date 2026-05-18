@@ -74,7 +74,7 @@ export const ACTIONS: Action[] = [
       "Pendant le mois de Ramadan, l'association double le rythme. Repas chauds servis chaque soir au moment de l'iftar, colis renforcés livrés en début de mois, distributions ciblées dans plusieurs villages au Sénégal. Une logistique exceptionnelle, soutenue chaque année par une centaine de bénévoles.",
     proofs: [
       { value: "30", label: "jours d'action continue" },
-      { value: "1000", label: "colis ciblés en 2026" },
+      { value: "TODO", label: "colis distribués en 2026" },
       { value: "2", label: "continents simultanés" },
     ],
     photo: "trioField",

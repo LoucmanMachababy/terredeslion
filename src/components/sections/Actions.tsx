@@ -106,7 +106,7 @@ function ActionCell({ item }: { item: ActionItem }) {
   return (
     <Link
       href={item.href}
-      className={`group relative overflow-hidden bg-ink ${item.span} col-span-2`}
+      className={`group relative overflow-hidden bg-ink col-span-2 ${item.span}`}
     >
       <Image
         src={photos[item.photo]}
@@ -115,11 +115,11 @@ function ActionCell({ item }: { item: ActionItem }) {
         sizes="(max-width: 768px) 100vw, 50vw"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink-night/85 via-ink-night/15 to-transparent transition-opacity duration-300 group-hover:from-ink-night/90" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink-night/90 via-ink-night/30 to-ink-night/5 transition-opacity duration-300 group-hover:from-ink-night/95" />
 
       {/* Tag région */}
       <span
-        className={`absolute top-4 left-4 text-[10.5px] uppercase tracking-[0.22em] px-2.5 py-1 backdrop-blur-sm ${
+        className={`absolute top-3 left-3 md:top-4 md:left-4 text-[10px] md:text-[10.5px] uppercase tracking-[0.18em] md:tracking-[0.22em] px-2 md:px-2.5 py-1 backdrop-blur-sm ${
           item.region === "Afrique"
             ? "bg-ocre/85 text-linen"
             : "bg-savane/85 text-linen"
@@ -128,18 +128,20 @@ function ActionCell({ item }: { item: ActionItem }) {
         {item.region}
       </span>
 
-      {/* Titre & description */}
-      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 flex flex-col gap-1.5">
-        <h3 className="font-display text-[22px] md:text-[26px] leading-tight text-linen translate-y-1.5 transition-transform duration-300 ease-out group-hover:translate-y-0">
+      {/* Titre + description : visible par défaut sur mobile, animée au hover en desktop */}
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 md:p-6 text-linen">
+        <h3 className="font-display text-[20px] sm:text-[22px] md:text-[26px] leading-tight md:translate-y-1.5 md:transition-transform md:duration-300 md:ease-out md:group-hover:translate-y-0">
           {item.title}
         </h3>
-        <p className="text-[12.5px] md:text-[13px] leading-relaxed text-linen/75 max-w-md max-h-0 overflow-hidden opacity-0 transition-all duration-300 ease-out group-hover:max-h-20 group-hover:opacity-100">
+        <p className="mt-1.5 text-[12px] sm:text-[12.5px] md:text-[13px] leading-relaxed text-linen/85 md:text-linen/75 md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-300 md:ease-out md:group-hover:max-h-20 md:group-hover:opacity-100">
           {item.desc}
         </p>
-        <span className="absolute top-5 right-5 md:top-6 md:right-6 text-linen/80 opacity-0 -translate-x-2 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0">
-          <ArrowRight className="w-5 h-5" />
-        </span>
       </div>
+
+      {/* Flèche : visible mobile, animée au hover desktop */}
+      <span className="absolute top-3 right-3 sm:top-4 sm:right-4 md:top-6 md:right-6 text-linen/85 md:opacity-0 md:-translate-x-2 md:transition-all md:duration-300 md:ease-out md:group-hover:opacity-100 md:group-hover:translate-x-0">
+        <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+      </span>
     </Link>
   );
 }

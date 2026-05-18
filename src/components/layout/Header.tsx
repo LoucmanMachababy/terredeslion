@@ -26,19 +26,30 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Bloquer le scroll du body quand le drawer mobile est ouvert
+  useEffect(() => {
+    if (open) {
+      const original = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = original;
+      };
+    }
+  }, [open]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-        scrolled
-          ? "bg-linen/90 backdrop-blur-md border-b border-ink/5"
+        scrolled || open
+          ? "bg-linen/95 backdrop-blur-md border-b border-ink/5"
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        <div className="flex items-center justify-between h-16 md:h-[72px]">
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10">
+        <div className="flex items-center justify-between h-14 sm:h-16 lg:h-[72px]">
           <Link
             href="/"
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3 group flex-shrink-0"
             aria-label="La Terre des Lions — Accueil"
           >
             <Image
@@ -48,17 +59,18 @@ export function Header() {
               height={48}
               priority
               className={`w-auto transition-all duration-300 ${
-                scrolled ? "h-9" : "h-10"
+                scrolled || open ? "h-8 sm:h-9" : "h-9 sm:h-10"
               }`}
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Nav desktop — passe à lg: pour éviter le wrap sur tablettes */}
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[13px] tracking-wide link-underline transition-colors duration-200 ${
+                className={`text-[13px] tracking-wide link-underline transition-colors duration-200 whitespace-nowrap ${
                   scrolled ? "text-ink-soft hover:text-ink" : "text-linen hover:text-linen"
                 }`}
               >
@@ -67,16 +79,20 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden lg:block flex-shrink-0">
             <Button href="/faire-un-don" variant="primary">
               Faire un don
             </Button>
           </div>
 
+          {/* Burger mobile — visible jusqu'à lg */}
           <button
             type="button"
-            className={`md:hidden p-2 -mr-2 ${scrolled ? "text-ink" : "text-linen"}`}
+            className={`lg:hidden p-2 -mr-2 transition-colors ${
+              scrolled || open ? "text-ink" : "text-linen"
+            }`}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <CloseIcon /> : <MenuIcon />}
@@ -84,22 +100,26 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer — couvre l'écran sous le header */}
       {open && (
-        <div className="md:hidden bg-linen border-t border-ink/5">
-          <nav className="px-6 py-6 flex flex-col gap-4">
+        <div className="lg:hidden bg-linen border-t border-ink/5 max-h-[calc(100svh-3.5rem)] overflow-y-auto">
+          <nav className="px-5 sm:px-6 py-6 flex flex-col gap-1">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="text-ink text-lg font-display"
+                className="text-ink text-lg font-display py-3 border-b border-ink/10 last:border-b-0"
               >
                 {item.label}
               </Link>
             ))}
-            <div className="pt-4">
-              <Button href="/faire-un-don" variant="primary" className="w-full justify-center">
+            <div className="pt-6">
+              <Button
+                href="/faire-un-don"
+                variant="primary"
+                className="w-full justify-center"
+              >
                 Faire un don
               </Button>
             </div>

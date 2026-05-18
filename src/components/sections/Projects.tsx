@@ -19,7 +19,7 @@ const PROJECTS: Project[] = [
     desc: "Rénovation complète des salles de classe et fournitures pour 240 élèves.",
     progress: 68,
     photo: "educationDiawara",
-    href: "/projets/diawara-phase-2",
+    href: "/nos-actions/education",
   },
   {
     title: "Puits de Tambacounda",
@@ -27,15 +27,15 @@ const PROJECTS: Project[] = [
     desc: "Forage et installation pour un village de 600 habitants sans accès à l'eau.",
     progress: 42,
     photo: "imamSenegal",
-    href: "/projets/puits-tambacounda",
+    href: "/nos-actions/eau",
   },
   {
-    title: "Ramadan 2026 — 1000 colis",
-    region: "France & Sénégal",
-    desc: "Mille familles soutenues pour le mois de Ramadan, repas chauds inclus.",
+    title: "Voyage humanitaire — automne 2026",
+    region: "Sénégal",
+    desc: "Deux semaines de mission terrain en octobre : supervision de chantier, distributions, suivi médical.",
     progress: -1,
-    photo: "trioField",
-    href: "/projets/ramadan-2026",
+    photo: "villageGroup",
+    href: "/evenements/voyage-humanitaire-octobre-2026",
   },
 ];
 

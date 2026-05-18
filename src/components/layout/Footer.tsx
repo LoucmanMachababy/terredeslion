@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { SOCIALS } from "@/lib/links";
 
 const COLS = [
   {
@@ -93,17 +94,22 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-5 text-[12px] text-linen/55 uppercase tracking-[0.18em]">
             <a
-              href="https://instagram.com/laterredeslions"
+              href={SOCIALS.instagram}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-linen"
             >
               Instagram
             </a>
             <span className="opacity-40">·</span>
-            <a href="#" className="hover:text-linen">TikTok</a>
-            <span className="opacity-40">·</span>
-            <a href="#" className="hover:text-linen">YouTube</a>
+            <a
+              href={SOCIALS.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-linen"
+            >
+              TikTok
+            </a>
           </div>
         </div>
       </div>

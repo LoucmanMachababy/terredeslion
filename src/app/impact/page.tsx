@@ -53,7 +53,7 @@ const TRACES = [
     location: "France & Sénégal",
     date: "Chaque année depuis 2021",
     detail:
-      "Repas chauds, colis renforcés, distributions ciblées. Objectif 1000 colis pour 2026.",
+      "Repas chauds, colis renforcés, distributions ciblées. Bilan 2026 : TODO colis distribués.",
     photo: photos.trioField,
   },
   {

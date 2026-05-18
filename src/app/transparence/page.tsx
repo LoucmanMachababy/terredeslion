@@ -14,6 +14,13 @@ export const metadata: Metadata = {
 
 const COMPTES = [
   {
+    year: "2025",
+    revenue: "TODO €",
+    fieldShare: "TODO %",
+    highlight: "TODO — exercice 2025 à compléter (gala 5 ans, préparation Ramadan 1000 colis).",
+    href: "#",
+  },
+  {
     year: "2024",
     revenue: "187 000 €",
     fieldShare: "78 %",
